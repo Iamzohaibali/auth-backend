@@ -2,7 +2,7 @@
 
 > **Server:** `http://localhost:5000`  
 > **Start server:** `cd D:\auth\backend && npm run dev`  
-> **Email used:** `cloudmainservice@gmail.com`
+> **Email used:** `exmple@gmail.com`
 
 ---
 
@@ -66,7 +66,7 @@ POST http://localhost:5000/api/auth/register
 {
   "firstName": "John",
   "lastName": "Doe",
-  "email": "cloudmainservice@gmail.com",
+  "email": "example@gmail.com",
   "password": "Test1234"
 }
 ```
@@ -79,7 +79,7 @@ POST http://localhost:5000/api/auth/register
 }
 ```
 
-> 📧 **After this:** Check `cloudmainservice@gmail.com` inbox. You will get a verification email.  
+> 📧 **After this:** Check `example@gmail.com` inbox. You will get a verification email.  
 > The link looks like: `http://localhost:5173/verify-email/TOKEN_HERE`  
 > **Copy the TOKEN** from the URL — you need it for the next step.
 
@@ -117,7 +117,7 @@ POST http://localhost:5000/api/auth/resend-verification
 **Body (JSON):**
 ```json
 {
-  "email": "cloudmainservice@gmail.com"
+  "email": "example@gmail.com"
 }
 ```
 
@@ -140,7 +140,7 @@ POST http://localhost:5000/api/auth/login
 **Body (JSON):**
 ```json
 {
-  "email": "cloudmainservice@gmail.com",
+  "email": "example@gmail.com",
   "password": "Test1234"
 }
 ```
@@ -154,7 +154,7 @@ POST http://localhost:5000/api/auth/login
     "_id": "64abc123def456789",
     "firstName": "John",
     "lastName": "Doe",
-    "email": "cloudmainservice@gmail.com",
+    "email": "example@gmail.com",
     "role": "user",
     "isEmailVerified": true,
     "twoFactorEnabled": false,
@@ -195,7 +195,7 @@ GET http://localhost:5000/api/auth/me
     "_id": "64abc123def456789",
     "firstName": "John",
     "lastName": "Doe",
-    "email": "cloudmainservice@gmail.com",
+    "email": "example@gmail.com",
     "role": "user",
     "isEmailVerified": true,
     "twoFactorEnabled": false,
@@ -252,7 +252,7 @@ POST http://localhost:5000/api/auth/verify-2fa
 }
 ```
 
-> 📧 OTP is sent to `cloudmainservice@gmail.com` — check inbox.  
+> 📧 OTP is sent to `example@gmail.com` — check inbox.  
 > OTP expires in **10 minutes**.
 
 **Expected Response (200):**
@@ -261,7 +261,7 @@ POST http://localhost:5000/api/auth/verify-2fa
   "success": true,
   "message": "Login successful",
   "user": {
-    "email": "cloudmainservice@gmail.com",
+    "email": "example@gmail.com",
     "role": "user"
   }
 }
@@ -323,7 +323,7 @@ POST http://localhost:5000/api/auth/forgot-password
 **Body (JSON):**
 ```json
 {
-  "email": "cloudmainservice@gmail.com"
+  "email": "example@gmail.com"
 }
 ```
 
@@ -335,7 +335,7 @@ POST http://localhost:5000/api/auth/forgot-password
 }
 ```
 
-> 📧 Check `cloudmainservice@gmail.com` inbox for the reset link.  
+> 📧 Check `example@gmail.com` inbox for the reset link.  
 > Link format: `http://localhost:5173/reset-password/TOKEN_HERE`  
 > **Copy the TOKEN** from the URL for the next step.
 
@@ -441,7 +441,7 @@ GET http://localhost:5000/api/profile
     "_id": "64abc123def456789",
     "firstName": "John",
     "lastName": "Doe",
-    "email": "cloudmainservice@gmail.com",
+    "email": "example@gmail.com",
     "bio": "",
     "phone": "",
     "location": "",
@@ -571,7 +571,7 @@ Base: `http://localhost:5000/api/admin`
 Before testing admin routes, you need to change your role in MongoDB:
 
 1. Open **MongoDB Compass**
-2. Connect using: `mongodb+srv://cloudmainservice_db_user:W2TfD2ccLcQzCIcR@cluster0.esk6fsk.mongodb.net/`
+2. Connect using: `mongodb+srv://example_db_user:W2TfD2ccLcQzCIcR@cluster0.esk6fsk.mongodb.net/`
 3. Click database: **`mern-auth`** → collection: **`users`**
 4. Find your user document (search by email)
 5. Click **Edit** → find `"role": "user"` → change to `"role": "admin"` → click **Update**
@@ -586,15 +586,15 @@ To test all roles, create 3 separate accounts:
 
 | Account | Email to Use | Role to Set in MongoDB |
 |---------|-------------|----------------------|
-| Admin | `cloudmainservice@gmail.com` | `admin` |
-| Moderator | `cloudmainservice+mod@gmail.com` | `moderator` |
-| User | `cloudmainservice+user@gmail.com` | `user` (default) |
+| Admin | `example@gmail.com` | `admin` |
+| Moderator | `example+mod@gmail.com` | `moderator` |
+| User | `example+user@gmail.com` | `user` (default) |
 
-> 💡 Gmail trick: `+mod` and `+user` are aliases — emails still arrive at `cloudmainservice@gmail.com`!
+> 💡 Gmail trick: `+mod` and `+user` are aliases — emails still arrive at `example@gmail.com`!
 
 **Steps:**
 1. Register all 3 accounts (Route 2.1) using the 3 emails above
-2. Verify all 3 emails (all arrive at `cloudmainservice@gmail.com`)
+2. Verify all 3 emails (all arrive at `example@gmail.com`)
 3. In MongoDB Compass, set the moderator account role to `moderator`
 4. The admin account stays as `admin` (you set this above)
 5. Log in as each to test what they can/cannot access
@@ -628,7 +628,7 @@ GET http://localhost:5000/api/admin/stats
     "recentUsers": [
       {
         "firstName": "John",
-        "email": "cloudmainservice@gmail.com",
+        "email": "example@gmail.com",
         "role": "admin",
         "createdAt": "2025-01-01T00:00:00.000Z"
       }
@@ -667,7 +667,7 @@ GET http://localhost:5000/api/admin/users?isActive=true
       "_id": "64abc123def456789",
       "firstName": "John",
       "lastName": "Doe",
-      "email": "cloudmainservice@gmail.com",
+      "email": "example@gmail.com",
       "role": "admin",
       "isActive": true,
       "isBanned": false,
@@ -709,7 +709,7 @@ GET http://localhost:5000/api/admin/users/64abc123def456789012345a
   "user": {
     "_id": "64abc123def456789012345a",
     "firstName": "John",
-    "email": "cloudmainservice@gmail.com",
+    "email": "example@gmail.com",
     "role": "admin",
     "isActive": true,
     "isBanned": false
@@ -743,7 +743,7 @@ PATCH http://localhost:5000/api/admin/users/64abc123def456789012345b/ban
 ```json
 {
   "success": true,
-  "message": "User cloudmainservice+mod@gmail.com banned",
+  "message": "User example+mod@gmail.com banned",
   "user": {
     "isBanned": true,
     "banReason": "Spamming other users",
@@ -771,7 +771,7 @@ PATCH http://localhost:5000/api/admin/users/64abc123def456789012345b/unban
 ```json
 {
   "success": true,
-  "message": "User cloudmainservice+mod@gmail.com unbanned",
+  "message": "User example+mod@gmail.com unbanned",
   "user": {
     "isBanned": false,
     "banReason": "",
@@ -841,7 +841,7 @@ DELETE http://localhost:5000/api/admin/users/USER_ID_HERE
 
 **No body needed.**
 
-> ⚠️ Use the `_id` of the **regular user** (`cloudmainservice+user@gmail.com`) — not your admin!
+> ⚠️ Use the `_id` of the **regular user** (`example+user@gmail.com`) — not your admin!
 
 **Expected Response (200):**
 ```json
@@ -864,23 +864,23 @@ STEP 1  → Health Check
          GET http://localhost:5000/health
 
 STEP 2  → Register 3 accounts:
-         POST /api/auth/register  (email: cloudmainservice@gmail.com, pass: Test1234)
-         POST /api/auth/register  (email: cloudmainservice+mod@gmail.com, pass: Test1234)
-         POST /api/auth/register  (email: cloudmainservice+user@gmail.com, pass: Test1234)
+         POST /api/auth/register  (email: example@gmail.com, pass: Test1234)
+         POST /api/auth/register  (email: example+mod@gmail.com, pass: Test1234)
+         POST /api/auth/register  (email: example+user@gmail.com, pass: Test1234)
 
-STEP 3  → Check cloudmainservice@gmail.com inbox
+STEP 3  → Check example@gmail.com inbox
          3 verification emails arrive (all to same inbox)
          GET /api/auth/verify-email/TOKEN1
          GET /api/auth/verify-email/TOKEN2
          GET /api/auth/verify-email/TOKEN3
 
 STEP 4  → Open MongoDB Compass
-         Set cloudmainservice@gmail.com → role: "admin"
-         Set cloudmainservice+mod@gmail.com → role: "moderator"
-         (cloudmainservice+user@gmail.com stays as "user")
+         Set example@gmail.com → role: "admin"
+         Set example+mod@gmail.com → role: "moderator"
+         (example+user@gmail.com stays as "user")
 
 STEP 5  → Login as Admin
-         POST /api/auth/login (email: cloudmainservice@gmail.com)
+         POST /api/auth/login (email: example@gmail.com)
 
 STEP 6  → Test protected routes as Admin
          GET  /api/auth/me
@@ -900,7 +900,7 @@ STEP 8  → Logout as Admin
          POST /api/auth/logout
 
 STEP 9  → Login as Moderator
-         POST /api/auth/login (email: cloudmainservice+mod@gmail.com)
+         POST /api/auth/login (email: example+mod@gmail.com)
 
 STEP 10 → Test moderator access (should work)
          GET /api/admin/stats     ✅ works
@@ -915,7 +915,7 @@ STEP 12 → Logout as Moderator
          POST /api/auth/logout
 
 STEP 13 → Login as User
-         POST /api/auth/login (email: cloudmainservice+user@gmail.com)
+         POST /api/auth/login (email: example+user@gmail.com)
 
 STEP 14 → Test user CANNOT access admin routes (should get 403)
          GET /api/admin/stats    ❌ 403 Forbidden
@@ -1007,7 +1007,7 @@ STEP 18 → Test delete account (do this LAST)
 | MongoDB | `cluster0.esk6fsk.mongodb.net` → db: `mern-auth` |
 | Redis | `patient-arachnid-62107.upstash.io` |
 | Cloudinary | `dtx2eyouv` |
-| Email | `cloudmainservice@gmail.com` |
-| Admin account | `cloudmainservice@gmail.com` / `Test1234` |
-| Moderator account | `cloudmainservice+mod@gmail.com` / `Test1234` |
-| User account | `cloudmainservice+user@gmail.com` / `Test1234` |
+| Email | `example@gmail.com` |
+| Admin account | `example@gmail.com` / `Test1234` |
+| Moderator account | `example+mod@gmail.com` / `Test1234` |
+| User account | `example+user@gmail.com` / `Test1234` |
