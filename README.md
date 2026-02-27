@@ -571,7 +571,7 @@ Base: `http://localhost:5000/api/admin`
 Before testing admin routes, you need to change your role in MongoDB:
 
 1. Open **MongoDB Compass**
-2. Connect using: `mongodb+srv://example_db_user:W2TfD2ccLcQzCIcR@cluster0.esk6fsk.mongodb.net/`
+2. Connect using: `mongodb+srv://example_db_user:fjkdjfkfdnvfjf@cluster0.jhkhjtygh.mongodb.net/`
 3. Click database: **`mern-auth`** → collection: **`users`**
 4. Find your user document (search by email)
 5. Click **Edit** → find `"role": "user"` → change to `"role": "admin"` → click **Update**
